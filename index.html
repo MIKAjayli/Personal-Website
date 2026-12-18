@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王明钜 · 湖南大学 | 个人学术主页</title>
+  <meta name="description" content="王明钜，湖南大学集成电路学院电子信息硕士研究生。研究方向包括工业深框分拣、机器人抓取与具身智能。Mingju Wang, Hunan University. Robotic manipulation, industrial bin picking and embodied AI." />
+  <link rel="canonical" href="https://mikajayli.github.io/Personal-Website/" />
+  <meta property="og:title" content="Mingju Wang (王明钜) — Academic Homepage" />
+  <meta property="og:description" content="M.Eng. Student, School of Integrated Circuits, Hunan University. Robotic grasping, industrial bin picking and embodied AI." />
+  <meta property="og:url" content="https://mikajayli.github.io/Personal-Website/" />
+  <meta property="og:type" content="profile" />
+  <style>
+    :root {
+      --ink: #102440;
+      --body: #33465f;
+      --muted: #576b83;
+      --blue: #135cbb;
+      --border: #dae3ee;
+      --tint: #f3f7fc;
+      --nav: 67px;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, dl, dd, figure, ul { margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 16px); }
+    body {
+      color: var(--body); background: white;
+      font: 16px/1.75 "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-wrap: anywhere;
+    }
+    body.lang-en .zh, body.lang-zh .en, [hidden] { display: none !important; }
+    button, a { -webkit-tap-highlight-color: transparent; color: inherit; }
+    button { border: 0; padding: 0; font: inherit; background: none; cursor: pointer; }
+    a { text-decoration: none; }
+    a:hover, .nav-links a[aria-current] { color: var(--blue); }
+    :focus-visible { outline: 3px solid #3d8fe4; outline-offset: 3px; }
+    svg { flex: none; width: 1.18em; height: 1.18em; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .sprite { position: absolute; width: 0; height: 0; }
+    strong, h1, h2, h3 { color: var(--ink); }
+    .container, .nav-inner { width: min(1080px, 90%); margin-inline: auto; }
+    .top { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .97); border-bottom: 1px solid var(--border); }
+    .nav-inner, .nav-brand, .nav-links, .lang-btn, .contact-row, .contact-row > * { display: flex; align-items: center; }
+    .nav-inner { min-height: var(--nav); gap: 32px; }
+    .nav-brand { color: var(--ink); gap: 12px; font-size: 18px; font-weight: 650; letter-spacing: -.02em; margin-right: auto; }
+    .mark { color: var(--blue); width: 46px; height: 30px; }
+    .nav-links { gap: clamp(18px, 2.4vw, 34px); font-size: 15px; font-weight: 500; }
+    .nav-links a { position: relative; line-height: var(--nav); }
+    .nav-links a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--blue); }
+    .lang-btn { gap: 7px; font-size: 14px; font-weight: 600; border: 1px solid #cfdbe9; border-radius: 7px; padding: 4px 12px; }
+    .lang-btn:hover, .menu-btn:hover { color: var(--blue); background: var(--tint); }
+    .menu-btn { display: none; }
+
+    /* Keep the entire 3:4 portrait next to the name at every width. */
+    .hero {
+      display: grid; grid-template-columns: minmax(0,1fr) auto;
+      column-gap: clamp(32px, 7vw, 95px); padding: 44px 0 40px;
+      align-items: start;
+    }
+    .hero-name { font-size: clamp(36px, 3.6vw, 46px); line-height: 1.2; font-weight: 730; letter-spacing: .025em; }
+    .hero-name span span { margin-left: .35em; font-size: .62em; color: var(--muted); font-weight: 450; letter-spacing: -.02em; }
+    .lang-en .hero-name { letter-spacing: -.03em; }
+    .hero-role { font-size: 18px; margin: 10px 0 0; color: var(--ink); font-weight: 550; }
+    .hero-role b::after { content: "·"; margin: 0 .32em 0 .55em; color: #8294ac; }
+    .hero-role b { color: var(--blue); font-weight: 650; }
+    .hero-name span span { white-space: nowrap; }
+    .hero-photo {
+      grid-column: 2; grid-row: 1 / span 2; display: block;
+      width: 162px; height: auto; aspect-ratio: 3/4; border-radius: 10px;
+      outline: 1px solid rgb(11 46 81 / .08); outline-offset: -1px;
+      box-shadow: 0 4px 14px rgb(13 46 95 / .1);
+    }
+    .intro { margin-top: 13px; font-size: 16px; line-height: 1.85; }
+    .contact-row { flex-wrap: wrap; gap: 9px 26px; margin-top: 18px; font-size: 15px; }
+    .contact-row > * { gap: 8px; }
+    .contact-row svg, .contact-row a { color: var(--blue); }
+    .contact-row a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Research articles and local video players */
+    section { padding: 34px 0 42px; border-top: 1px solid var(--border); }
+    .sec-title { display: flex; align-items: center; gap: 13px; font-size: 26px; line-height: 1.35; margin-bottom: 26px; letter-spacing: -.01em; }
+    .sec-title::before { content: ""; background: var(--blue); width: 4px; height: 1em; border-radius: 2px; }
+    .feature { display: grid; grid-template-columns: 48% minmax(0, 1fr); gap: 4%; align-items: start; }
+    .feature + .feature { border-top: 1px solid var(--border); margin-top: 36px; padding-top: 36px; }
+    .feature-copy { grid-column: 2; grid-row: 1; }
+    .kicker, .demo-badge { font-size: 13px; line-height: 1.5; color: var(--blue); font-weight: 650; letter-spacing: .045em; }
+    .feature h3 { font-size: clamp(21px, 2vw, 25px); line-height: 1.35; letter-spacing: -.015em; margin: 6px 0 12px; }
+    .feature-copy p { font-size: 15.5px; line-height: 1.8; }
+    .results { display: flex; gap: 0; margin: 19px 0 15px; }
+    .results > div { display: flex; flex-direction: column-reverse; justify-content: end; flex: 1 1 auto; padding-right: 12px; }
+    .results > div + div { border-left: 1px solid var(--border); padding-left: clamp(13px, 2vw, 26px); }
+    .results > div:last-child { padding-right: 0; }
+    .results dt { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .results dd { color: var(--ink); font-size: 24px; font-weight: 650; line-height: 1.2; margin-bottom: 5px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+    .results dd small { font-size: .72em; font-weight: 450; color: var(--muted); }
+    .feature-copy .finding { text-wrap: pretty; font-size: 14px; line-height: 1.65; color: var(--muted); }
+    summary { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; color: var(--blue); padding: 12px 0 2px; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary svg { transform: rotate(180deg); }
+    details ul { margin-top: 10px; padding: 13px 14px 13px 32px; background: var(--tint); border-radius: 7px; font-size: 14px; }
+    details li + li { margin-top: 8px; }
+    .gallery { grid-column: 1; grid-row: 1; min-width: 0; }
+    .player { position: relative; aspect-ratio: 16/9; border-radius: 11px; background: #111c2b; overflow: hidden; }
+    .player video, .demo-media > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .player video { position: absolute; inset: 0; }
+    .play { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: end; text-align: left; color: #fff; background: linear-gradient(transparent 54%, rgb(4 16 36 / .78)); }
+    .play:focus-visible { outline-offset: -4px; }
+    .play-line { width: 100%; display: flex; align-items: center; gap: 12px; padding: 15px 18px; font-size: 14px; font-weight: 550; line-height: 1.4; }
+    .play-line svg { width: 42px; height: 42px; color: var(--blue); background: white; padding: 10px; border-radius: 50%; transition: transform .2s; }
+    .play:hover svg { transform: scale(1.08); }
+    .duration { margin-left: auto; flex: none; white-space: nowrap; font: 500 13px/1.4 "Segoe UI",sans-serif; font-variant-numeric: tabular-nums; }
+    .choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid var(--border); }
+    .choices button { position: relative; line-height: 1.35; padding: 15px 2px 13px; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .choices button:hover { color: var(--blue); background: var(--tint); }
+    .choices button[aria-pressed="true"] { color: var(--blue); font-weight: 650; }
+    .choices button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 8px -1px; height: 3px; border-radius: 3px; background: currentColor; }
+
+    /* Earlier work */
+    .demo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 28px; }
+    .demo-media { aspect-ratio: 16/9; background: #11223a; border-radius: 10px; overflow: hidden; display: flex; }
+    .demo-media > * { min-width: 0; min-height: 0; }
+    .demo-body { padding-top: 12px; }
+    .demo-title, .pub-title, .item-title { font-size: 18px; font-weight: 650; line-height: 1.5; color: var(--ink); }
+    .demo-desc, .pub-meta, .item-sub { color: var(--muted); margin-top: 5px; font-size: 15px; }
+    .demo-badge { display: block; margin-bottom: 4px; }
+    .item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 5px 20px; flex-wrap: wrap; }
+    .item-date { color: var(--blue); font-size: 14px; font-weight: 600; }
+    .item-sub { font-size: 14px; }
+    .item-list { font-size: 15px; padding-left: 1.1rem; margin-top: 9px; }
+    li::marker { color: #6182ac; }
+    .item-list li + li { margin-top: 6px; }
+    .card + .card, .pub-item + .pub-item { border-top: 1px solid #e7edf5; padding-top: 22px; margin-top: 22px; }
+    .pill { display: inline-block; padding: 1px 7px; border-radius: 4px; margin-right: 6px; color: var(--blue); background: #eaf3ff; font-size: 13px; font-weight: 600; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 24px; padding: 17px; background: var(--tint); border-radius: 10px; }
+    .stat-card { text-align: center; }
+    .stat-val { font-size: 22px; font-weight: 650; color: var(--ink); }
+    .stat-label { font-size: 13px; color: var(--muted); }
+    /* Certificate Carousel */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .carousel-wrap {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1.25rem;
+      box-shadow: none;
+      position: relative;
+    }
+    .carousel-stage {
+      position: relative;
+      height: 440px;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+    .carousel-stage img {
+      cursor: zoom-in;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: opacity 0.25s ease;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .carousel-btn:hover { background: #fff; transform: translateY(-50%) scale(1.06); }
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+    .carousel-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .carousel-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+    .carousel-counter {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .carousel-thumbs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.75rem 0 0.25rem;
+      scrollbar-width: thin;
+    }
+    .thumb {
+      width: 72px;
+      height: 52px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: all 0.2s;
+      background: #0f172a;
+    }
+    .thumb.active, .thumb:hover {
+      opacity: 1;
+      border-color: var(--blue);
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 2rem;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .carousel-thumbs { position: relative; }
+    .carousel-stage { background: var(--tint); }
+    .filter-btn { font-family: inherit; }
+    .thumb { background: var(--tint); }
+    .thumb img { display: block; }
+    .lightbox { border: 0; max-width: none; max-height: none; width: 100%; height: 100%; }
+    .lightbox[open] { display: flex; }
+    .lightbox::backdrop { background: #091324; }
+    html:has(.lightbox[open]) { overflow: hidden; }
+    .lightbox img { object-fit: contain; }
+    .lightbox-close { top: 12px; right: 14px; }
+    footer { border-top: 1px solid var(--border); margin-top: 12px; text-align: center; color: var(--muted); padding: 28px 5%; font-size: 14px; }
+    footer a { color: var(--blue); }
+    @media (max-width: 970px) {
+      .nav-inner { gap: 18px; }
+      .nav-links { gap: 17px; font-size: 14px; }
+      .nav-brand { font-size: 16px; gap: 8px; }
+      .hero { column-gap: 4%; }
+      .hero-photo { width: 145px; }
+      .feature { grid-template-columns: 46% minmax(0,1fr); }
+      .results dd { font-size: 21px; }
+      .play-line { padding: 12px; gap: 9px; font-size: 13px; }
+      .choices button { font-size: 13px; }
+      .lang-en .results dt { font-size: 12px; }
+    }
+    @media (max-width: 860px) {
+      :root { --nav: 58px; }
+      .nav-inner { gap: 14px; }
+      .menu-btn { display: grid; place-items: center; width: 34px; height: 38px; font-size: 21px; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: white; border-bottom: 1px solid var(--border); box-shadow: 0 14px 24px rgb(24 53 88 / .08); padding: 10px 5% 15px; }
+      .top.expanded .nav-links { display: grid; gap: 0; }
+      .nav-links a { line-height: 44px; font-size: 16px; }
+      .nav-links a[aria-current]::after { display: none; }
+      .feature { display: flex; flex-direction: column; align-items: stretch; }
+      .feature-copy { display: contents; }
+      .feature .kicker { order: -3; }
+      .feature h3 { order: -2; margin-bottom: 16px; }
+      .gallery { order: -1; margin-bottom: 18px; }
+      .results { width: 100%; max-width: 540px; }
+      .results dt, .lang-en .results dt, .choices button { font-size: 14px; }
+      .results dd { font-size: 23px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .hero { padding: 32px 0; }
+      .hero-photo { width: 132px; }
+      .hero-role { text-wrap: balance; }
+      .hero-role { font-size: 16px; }
+      .contact-row { gap: 8px 16px; font-size: 14px; }
+    }
+    @media (max-width: 680px) {
+      .hero { grid-template-rows: auto auto; gap: 0 15px; padding: 27px 0; }
+      .hero-photo { grid-row: 1; width: clamp(85px, 24vw, 120px); }
+      .hero-bio { grid-column: 1 / -1; }
+      .hero-name, .lang-en .hero-name { font-size: clamp(25px, 6.8vw, 34px); }
+      .hero-name span span { margin-left: .2em; }
+      .hero-role { line-height: 1.65; margin-top: 8px; font-size: 15px; }
+      .hero-role b, .advisor { display: block; }
+      .hero-role b::after, .sep { display: none; }
+      .intro { margin-top: 15px; font-size: 15px; }
+      .contact-row { gap: 8px 14px; font-size: 13px; margin-top: 12px; }
+      .contact-row > * { gap: 5px; }
+      .sec-title { font-size: 22px; margin-bottom: 19px; gap: 10px; }
+      section { padding: 27px 0 30px; }
+      .feature h3 { font-size: 21px; }
+      .feature-copy p { font-size: 15px; }
+      .feature + .feature { margin-top: 28px; padding-top: 26px; }
+      .results dt, .lang-en .results dt { font-size: 12px; }
+      .results dd { font-size: 21px; }
+      .play-line { padding: 11px; gap: 9px; font-size: 13px; }
+      .play-line svg { width: 34px; height: 34px; padding: 8px; }
+      .choices button { font-size: 13px; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .carousel-stage { height: 260px; }
+      .carousel-wrap { padding: 10px; }
+      .carousel-btn { width: 34px; height: 34px; }
+      .carousel-btn.prev { left: 4px; }
+      .carousel-btn.next { right: 4px; }
+      .carousel-caption { gap: 3px; }
+      .filter-bar { gap: 6px; }
+      .filter-btn { padding: 5px 10px; }
+      .stats-grid { padding: 12px 8px; }
+      .lightbox { padding: 0; }
+    }
+    @media (max-width: 420px) {
+      .mark { width: 39px; }
+      .nav-brand { font-size: 15px; }
+      .hero-role { font-size: 14px; }
+      .nav-inner { gap: 9px; }
+      .lang-btn { padding: 4px 8px; font-size: 13px; }
+      .lang-en .hero-name span span { display: block; margin: .2em 0 0; }
+      .results > div { padding-right: 7px; }
+      .results > div + div { padding-left: 10px; }
+      .results dd { font-size: 19px; }
+      .choices button { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="lang-zh">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10C20 16 12 22 12 22S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0c-.5 5-5 10-10 12m2-9c1 3 4 6 7 7m1 7 5-13 5 13m-8-5h6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.6c0-1.4 1.4-2.1 2.6-1.4l12 7.4a1.6 1.6 0 0 1 0 2.8l-12 7.4C7.4 21.5 6 20.8 6 19.4Z"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#profile">
+        <svg class="mark" viewBox="0 0 54 30" aria-hidden="true"><path stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" d="M3 25 10 5l7 18 7-18m6 20L37 7l7 18 7-20"/><path stroke-width="4.5" stroke-linecap="square" d="m24 5 6 20"/></svg>
+        <span class="zh">学术主页</span><span class="en">Academic Home</span>
+      </a>
+      <nav id="mainNav" class="nav-links" aria-label="主导航">
+        <a href="#research"><span class="zh">近期研究</span><span class="en">Research</span></a>
+        <a href="#demos"><span class="zh">本科项目</span><span class="en">Earlier Demos</span></a>
+        <a href="#publications"><span class="zh">论文与专利</span><span class="en">Publications &amp; IP</span></a>
+        <a href="#experience"><span class="zh">科研经历</span><span class="en">Experience</span></a>
+        <a href="#certificates"><span class="zh">荣誉证书</span><span class="en">Honors</span></a>
+      </nav>
+      <button class="lang-btn" id="langToggle" type="button">
+        <svg aria-hidden="true"><use href="#language"/></svg><span class="zh" lang="en">English</span><span class="en" lang="zh-CN">中文</span>
+      </button>
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="导航菜单" aria-controls="mainNav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="hero" id="profile">
+      <div>
+        <h1 class="hero-name">
+          <span class="zh">王明钜 <span lang="en">Mingju Wang</span></span>
+          <span class="en">Mingju Wang <span lang="zh-CN">王明钜</span></span>
+        </h1>
+        <p class="hero-role">
+          <span class="zh"><b>湖南大学集成电路学院</b> 电子信息硕士研究生<span class="sep"> · </span><span class="advisor">刘敏教授课题组</span></span>
+          <span class="en"><b>Hunan University</b> M.Eng. student in Electronic Information, School of Integrated Circuits</span>
+        </p>
+      </div>
+      <img class="hero-photo" src="assets/mingju-wang.png" width="300" height="400" alt="王明钜 Mingju Wang" fetchpriority="high">
+      <div class="hero-bio">
+        <p class="intro">
+          <span class="zh">我研究机器人如何从堆叠的零件中取出指定目标。目前，我在开发工业深框分拣系统，也在探索如何用大语言模型规划移障、抓取与失败后的重试。其他研究兴趣包括世界模型与时序预测。</span>
+          <span class="en">In Prof. Min Liu’s group, I study how robots find and retrieve specific parts from cluttered bins. My work spans industrial sorting and language-guided planning for obstacle removal, grasping and recovery. I’m also interested in world models and time series forecasting for embodied AI.</span>
+        </p>
+        <div class="contact-row">
+          <a href="mailto:246236068@qq.com"><svg aria-hidden="true"><use href="#mail"/></svg>246236068@qq.com</a>
+          <a href="https://mikajayli.github.io/Personal-Website/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#globe"/></svg>mikajayli.github.io/Personal-Website/</a>
+          <span><svg aria-hidden="true"><use href="#pin"/></svg><span class="zh">湖南 · 长沙</span><span class="en">Changsha, China</span></span>
+        </div>
+      </div>
+    </header>
+
+    <section id="research">
+      <h2 class="sec-title"><span class="zh">近期研究</span><span class="en">Graduate Research</span></h2>
+      <article class="feature">
+        <div class="feature-copy">
+          <div class="kicker">Harness RSI &nbsp; / &nbsp; Isaac Lab</div>
+          <h3><span class="zh">复杂混框中的长程遮挡抓取</span><span class="en">Long-horizon grasping under occlusion</span></h3>
+          <p>
+            <span class="zh">移开遮挡物后，原本最靠左的白色零件可能已经换了位置。我在 Isaac Lab 中测试 DeepSeek 能否根据场景变化找回指定零件，并按指令顺序交付。评测覆盖 8 级指令与 8 档堆叠，每框 24 至 80 件。</span>
+            <span class="en">The leftmost white part may shift as the robot clears a path. I tested whether DeepSeek could track the original target and deliver parts in order across eight instruction levels and eight bin loads of 24 to 80 parts.</span>
+          </p>
+          <dl class="results">
+            <div><dt><span class="zh">完整执行的指令</span><span class="en">Tasks completed</span></dt><dd>14 <small>/ 64</small></dd></div>
+            <div><dt><span class="zh">正确交付的零件</span><span class="en">Correct deliveries</span></dt><dd>32 <small>/ 96</small></dd></div>
+            <div><dt><span class="zh">陷入决策循环</span><span class="en">Decision loops</span></dt><dd>49 <small>/ 64</small></dd></div>
+          </dl>
+          <p class="finding">
+            <span class="zh">仿真指令完成率为 21.9%。L6 至 L8 的 24 组测试均未完成整条指令。</span>
+            <span class="en">The model completed 21.9% of simulated tasks. It completed none of the 24 tasks at levels L6 through L8.</span>
+          </p>
+          <details>
+            <summary><span class="zh">决策方法与下一步实验</span><span class="en">Decision process and next experiments</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <ul>
+              <li><span class="zh">DeepSeek 根据指令、场景图与历史反馈选择工具、技能或临时行为树。仿真返回接触与交付结果，模型据此选择下一步动作。</span><span class="en">DeepSeek uses the instruction, scene graph and prior feedback to select a tool, skill or temporary behavior tree. It revises the next action using contact and delivery feedback.</span></li>
+              <li><span class="zh">下一步计划固定场景布局，比较同一零件单独取出和最后取出的差异，再逐项加入固定技能与历史经验，检验能否减少决策循环。</span><span class="en">I plan to compare retrieving a target on its own versus last in a sequence, then test whether adding fixed skills and reusing past experience reduces decision loops.</span></li>
+              <li><span class="zh">Franka FR3 真机验证仍在计划中。拟先旁路核对模型决策，经人工审核后再执行抓取。</span><span class="en">Physical tests on a Franka FR3 are planned. I will first review the model’s decisions in shadow mode before allowing the arm to execute them.</span></li>
+            </ul>
+          </details>
+        </div>
+        <figure class="gallery">
+          <div class="player">
+            <video playsinline controls preload="none" src="assets/videos/rsi-l5.mp4" poster="assets/videos/rsi-l5.jpg" aria-label="L5 · 72 件堆叠，重抓后交付 2/2 件"></video>
+            <button type="button" class="play" aria-label="播放 · L5 · 72 件堆叠，重抓后交付 2/2 件" hidden>
+              <span class="play-line">
+                <svg aria-hidden="true"><use href="#triangle"/></svg>
+                <span class="zh">L5 · 72 件堆叠，重抓后交付 2/2 件</span><span class="en">L5 · 72 parts, 2/2 after regrasp</span><span class="duration">0:19</span>
+              </span>
+            </button>
+          </div>
+          <figcaption class="choices">
+            <button type="button" aria-pressed="true" data-clip="rsi-l5" data-zh="L5 · 72 件堆叠，重抓后交付 2/2 件" data-en="L5 · 72 parts, 2/2 after regrasp" data-time="0:19"><span class="zh">滑脱重抓</span><span class="en">Regrasp</span></button>
+            <button type="button" aria-pressed="false" data-clip="rsi-l8" data-zh="L8 · 80 件堆叠，移障后交付 1/3 件" data-en="L8 · 80 parts, 1/3 after clearing" data-time="0:19"><span class="zh">移障取件</span><span class="en">Obstacle removal</span></button>
+            <button type="button" aria-pressed="false" data-clip="rsi-dashboard" data-zh="评测平台 · 任务矩阵与决策回放" data-en="Dashboard · Task matrix and replays" data-time="0:46"><span class="zh">评测平台</span><span class="en">Evaluation site</span></button>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="feature" id="industrial">
+        <div class="feature-copy">
+          <div class="kicker">UR5 &nbsp; / &nbsp; SAM-6D &nbsp; / &nbsp; PyBullet</div>
+          <h3><span class="zh">工业深框分拣与数字孪生</span><span class="en">Industrial bin picking and digital twin</span></h3>
+          <p>
+            <span class="zh">我负责相机标定、运动控制和抓取规则开发，优化了 16 种工件的抓取标签。机械臂转运当前工件时，系统在后台计算下一次抓取方案，将单轮抓取时间从 30 多秒缩短至 8.7 秒。</span>
+            <span class="en">I calibrated the cameras, developed motion control and grasp rules, and refined grasp labels for 16 part types. Planning the next grasp while the arm transferred a part cut cycle time from over 30 seconds to 8.7 seconds.</span>
+          </p>
+          <dl class="results">
+            <div><dt><span class="zh">工件识别成功率</span><span class="en">Part recognition</span></dt><dd>98.5%</dd></div>
+            <div><dt><span class="zh">位姿估计 ADD-S@0.1d</span><span class="en">Pose ADD-S@0.1d</span></dt><dd>93.03%</dd></div>
+            <div><dt><span class="zh">单轮抓取时间</span><span class="en">Grasp cycle</span></dt><dd>8.7 s</dd></div>
+          </dl>
+          <p class="finding">
+            <span class="zh">系统已在江西移动完成项目初验，支持将同一料框中的 3 号、14 号和 26 号零件分别放入对应料框。</span>
+            <span class="en">The system completed initial acceptance testing at China Mobile Jiangxi. It sorts parts 3, 14 and 26 from one mixed bin into separate bins.</span>
+          </p>
+          <details>
+            <summary><span class="zh">感知、规划与实机调试</span><span class="en">Perception, planning and hardware</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <ul>
+              <li><span class="zh">完成 RGB-D 与结构光相机标定。用 BridgeDepth 增强双目深度，结合 Mask R-CNN 实例掩码与 SAM-6D 估计工件位姿。</span><span class="en">I calibrated RGB-D and structured-light cameras. The pipeline combines BridgeDepth stereo depth, Mask R-CNN instance masks and SAM-6D pose estimates.</span></li>
+              <li><span class="zh">通过逆运动学、RRT-Connect 和碰撞检查筛选抓取方案，检查最后 50 mm 的进给路径，结合 AG95 夹爪反馈检测空抓并重新规划。</span><span class="en">I used inverse kinematics, RRT-Connect and collision checks to screen grasps, including the last 50 mm of approach. AG95 gripper feedback triggers replanning after a missed grasp.</span></li>
+              <li><span class="zh">为快速换线，按实物 1∶1 搭建 PyBullet 数字孪生工位。Franka 平台仍需完成其余工件的适配。</span><span class="en">I built a full-scale PyBullet digital twin to test changeovers. Adapting all part types to the Franka platform is still in progress.</span></li>
+            </ul>
+          </details>
+        </div>
+        <figure class="gallery">
+          <div class="player">
+            <video playsinline controls preload="none" src="assets/videos/digital-twin.mp4" poster="assets/videos/digital-twin.jpg" aria-label="PyBullet · 50 件工件抓取仿真"></video>
+            <button type="button" class="play" aria-label="播放 · PyBullet · 50 件工件抓取仿真" hidden>
+              <span class="play-line">
+                <svg aria-hidden="true"><use href="#triangle"/></svg>
+                <span class="zh">PyBullet · 50 件工件抓取仿真</span><span class="en">PyBullet · Bin picking with 50 parts</span><span class="duration">5:46</span>
+              </span>
+            </button>
+          </div>
+          <figcaption class="choices">
+            <button type="button" aria-pressed="true" data-clip="digital-twin" data-zh="PyBullet · 50 件工件抓取仿真" data-en="PyBullet · Bin picking with 50 parts" data-time="5:46"><span class="zh">仿真抓取</span><span class="en">Digital twin</span></button>
+            <button type="button" aria-pressed="false" data-clip="mixed-bin" data-zh="实机 · 3 种工件混框分拣" data-en="Hardware · Sorting three part types" data-time="3:34"><span class="zh">混框分拣</span><span class="en">Mixed bin</span></button>
+            <button type="button" aria-pressed="false" data-clip="bin-clearing" data-zh="实机 · 1 号工件连续抓取" data-en="Hardware · Repeated picking of part 1" data-time="6:43"><span class="zh">整框抓取</span><span class="en">Bin clearing</span></button>
+          </figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- Video & Demo Showcase -->
+    <section id="demos">
+      <h2 class="sec-title">
+        <span><span class="en">Undergraduate Projects</span><span class="zh">本科项目演示</span></span>
+      </h2>
+      <p style="margin: -8px 0 20px"><span class="zh">我本科就读于广州大学机器人工程专业，综合排名 1/122，GPA 3.88/4.0，保研排名专业第一。</span><span class="en">I earned my B.Eng. in Robotics Engineering at Guangzhou University, ranking first in a class of 122 with a GPA of 3.88/4.0.</span></p>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="demo-media">
+            <video controls playsinline preload="none" poster="assets/videos/lerobot-1.jpg" src="assets/videos/lerobot-1.mp4" aria-label="LeRobot 1"></video>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Embodied AI · LeRobot</span>
+            <h3 class="demo-title">
+              <span class="en">LeRobot Manipulation — Teleoperation & Data Collection</span>
+              <span class="zh">LeRobot 机械臂复刻与示教数据采集</span>
+            </h3>
+            <p class="demo-desc">
+              <span class="en">Built and replicated the LeRobot robotic arm from scratch, performed teleoperation demonstrations and collected real-world manipulation trajectories for policy training.</span>
+              <span class="zh">自主复刻并搭建 LeRobot 机械臂硬件平台，完成示教抓取与多组真实交互轨迹数据采集。</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-media">
+            <video controls playsinline preload="none" poster="assets/videos/lerobot-2.jpg" src="assets/videos/lerobot-2.mp4" aria-label="LeRobot 2"></video>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Embodied AI · Policy Rollout</span>
+            <h3 class="demo-title">
+              <span class="en">LeRobot Manipulation — Autonomous Grasping Evaluation</span>
+              <span class="zh">LeRobot 策略模型训练与自主抓取评估</span>
+            </h3>
+            <p class="demo-desc">
+              <span class="en">Deployed the trained visuomotor policy onto the physical arm to execute closed-loop autonomous grasping and task evaluation.</span>
+              <span class="zh">将训练完成的视觉-动作策略模型部署至真机，完成闭环自主抓取任务与成功率评估。</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-media">
+            <img src="assets/videos/usv_demo1.gif" alt="Multimodal USV Navigation Demo 1" loading="lazy" />
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Robotics · USV Control</span>
+            <h3 class="demo-title">
+              <span class="en">Autonomous Garbage-Collecting USV — Vector Thruster Control</span>
+              <span class="zh">全方位垃圾收集无人船 — 四驱矢量控制演示</span>
+            </h3>
+            <p class="demo-desc">
+              <span class="en">FreeRTOS-based embedded control with 4-thruster vector allocation enabling hull stabilization, rapid lateral strafing, and autonomous cruising.</span>
+              <span class="zh">基于 FreeRTOS 与四驱矢量控制算法，实现船体动态平衡、快速横移与自主巡航。</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-media">
+            <img src="assets/videos/usv_demo2.gif" alt="Multimodal USV Field Demo 2" loading="lazy" />
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Multimodal · Field Test</span>
+            <h3 class="demo-title">
+              <span class="en">Autonomous USV — Multimodal Perception & Collection</span>
+              <span class="zh">全方位垃圾收集无人船 — 水域识别与收集实测</span>
+            </h3>
+            <p class="demo-desc">
+              <span class="en">Fuses multimodal sensor data with machine learning for real-time water-surface waste detection and collection (National Grand Prize, Challenge Cup AI Track).</span>
+              <span class="zh">融合多模态感知与机器学习实现水域垃圾高效识别与收集（获“挑战杯”人工智能专项赛全国特等奖）。</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Publications & IP -->
+    <section id="publications">
+      <h2 class="sec-title">
+        <span><span class="en">Publications, Patents & Software Copyrights</span><span class="zh">学术论文、发明专利与软件著作权</span></span>
+      </h2>
+      <!-- Highlights -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">1 / 122</div>
+          <div class="stat-label"><span class="en">Undergraduate rank · GPA 3.88/4.0</span><span class="zh">本科专业排名（绩点 3.88/4.0）</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2</div>
+          <div class="stat-label"><span class="en">Published Papers (JCR Q1 & Conf.)</span><span class="zh">已发表学术论文（JCR Q1 / 国际会议）</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">4 + 2</div>
+          <div class="stat-label"><span class="en">Invention Patents & Copyrights</span><span class="zh">发明专利（4项）与软件著作权（2项）</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">7+</div>
+          <div class="stat-label"><span class="en">National awards and scholarship</span><span class="zh">国家级奖项及 2025 年国家奖学金</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="pub-item">
+          <div class="pub-title">Transformer-Based Soft Robot Constrained Position Recognition with Multimodal Sensing</div>
+          <div class="pub-meta">
+            <span class="pill"><span class="en">First student author</span><span class="zh">学生一作</span></span>
+            <em>International Conference on Intelligent Robotic and Automatic Control</em>
+          </div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title">Optimizing Route Planning via the Weighted Sum Method and Multi-Criteria Decision-Making</div>
+          <div class="pub-meta">
+            <span class="pill blue">JCR Q1</span>
+            <em>Mathematics</em>
+          </div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title">
+            <span class="en">4 Invention Patents (2 Granted, 2 Published) & 2 Software Copyrights</span>
+            <span class="zh">发明专利（4项）与软件著作权（2项）</span>
+          </div>
+          <ul class="item-list" style="margin-top:0.45rem;">
+            <li><strong><span class="en">Granted patent</span><span class="zh">授权专利</span> ·</strong> 一种多智能体自适应同步迭代学习协调控制器的构建方法及系统 (ZL202410822336.X)</li>
+            <li><strong><span class="en">Granted patent</span><span class="zh">授权专利</span> ·</strong> 一种基于机器视觉的番荔枝智能培育与节能采集系统 (ZL202510405348.7)</li>
+            <li><strong><span class="en">Patent application</span><span class="zh">申请专利</span> ·</strong> 基于强化学习和多传感器数据融合的三维建模方法及装置 (202411983594.2)</li>
+            <li><strong><span class="en">Patent application</span><span class="zh">申请专利</span> ·</strong> 一种水域路径规划方法、装置及存储装置 (202410963602.0)</li>
+            <li><strong><span class="en">Software copyrights</span><span class="zh">软件著作权</span> ·</strong> 海洋垃圾清理管理系统 V1.0_01 (2025SR1462437) · 物理约束下的二自由度直升机系统控制软件 V1.0 (2025SR1462444)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Engineering Experience -->
+    <section id="experience">
+      <h2 class="sec-title">
+        <span><span class="en">Research & Engineering Experience</span><span class="zh">科研与工程项目经历</span></span>
+      </h2>
+
+      <div class="card">
+        <div class="item-header">
+          <div class="item-title"><span class="zh">湖南大学 · 工业深框视觉抓取与分拣</span><span class="en">Hunan University · Visual bin picking and sorting</span></div>
+          <div class="item-date">2026.07 – <span class="zh">至今</span><span class="en">Present</span></div>
+        </div>
+        <div class="item-sub">UR5 · RealSense D435i · AG95 · Mask R-CNN · BridgeDepth · SAM-6D · PyBullet</div>
+        <ul class="item-list">
+          <li><span class="zh">搭建实机测试工位，打印 16 种工件，完成眼在手上与眼在手外标定，调试运动控制、抓取与失败后的重规划。</span><span class="en">I set up the test cell, printed 16 part types, calibrated both eye-in-hand and eye-to-hand cameras, and tested motion control, grasping and replanning on hardware.</span></li>
+          <li><a style="color: var(--blue)" href="#industrial"><span class="zh">查看数字孪生与实机演示</span><span class="en">See the digital twin and hardware demos</span> ↑</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="en">Robotics System R&D Intern & Motion Control Lead — Xinbairen Technology</span>
+            <span class="zh">机器人系统研发工程师实习生（运控小组负责人）— 新佰人科技有限公司</span>
+          </div>
+          <div class="item-date">2025.11 – 2026.06</div>
+        </div>
+        <div class="item-sub">C++ · EtherCAT Master Stack · CODESYS · ROS2 · 6-DOF / SCARA Kinematics & Dynamics</div>
+        <ul class="item-list">
+          <li><span class="en">Developed forward/inverse kinematics, linear interpolation, continuous trajectory planning, and teach-pendant UI for 6-DOF, SCARA, and gantry robots (entered pre-production validation).</span><span class="zh">基于 CODESYS 从零实现六轴、SCARA 等机器人正/逆运动学、直线插补、连续轨迹规划及示教 UI，进入预量产验证阶段。</span></li>
+          <li><span class="en">Co-developed a C++ EtherCAT master stack with millisecond-level multi-slave sync and led the motion control team to deliver position/torque control, drag teaching, and ROS2 integration.</span><span class="zh">深度参与 C++ EtherCAT 主站协议栈开发（毫秒级多从站同步）；统筹运控小组落地位置/力矩控制、拖拽示教与 ROS2 联动。</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="en">Multimodal Soft Robot Pose Recognition under Constraints</span>
+            <span class="zh">基于多模态感知的软体机器人位姿识别</span>
+          </div>
+          <div class="item-date">2024.03 – 2025.09</div>
+        </div>
+        <div class="item-sub">PyTorch · Transformer-Encoder-Only · CART Feature Selection · Tension Sensor & IMU</div>
+        <ul class="item-list">
+          <li><span class="en">Built a physical soft-robot prototype and collected 6,228 multimodal samples and designed a Transformer-Encoder-Only model outperforming RNN/LSTM baselines with <strong>R² = 0.979</strong> (unconstrained) and <strong>R² = 0.929</strong> (constrained).</span><span class="zh">自主搭建软体机器人样机并采集 6,228 组多模态数据，构建 Transformer-Encoder-Only 模型，非受限 R² 达 <strong>0.979</strong>、受限 R² 达 <strong>0.929</strong>，准确率超 90%。</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="en">Adaptive Control of 2-DOF Helicopter System under Physical Constraints</span>
+            <span class="zh">物理约束下二自由度直升机系统自适应控制</span>
+          </div>
+          <div class="item-date">2023.01 – 2024.03</div>
+        </div>
+        <div class="item-sub">MATLAB · RBF Neural Network · Smooth Non-Affine Function · Quanser 2-DOF Helicopter</div>
+        <ul class="item-list">
+          <li><span class="en">Formulated Lagrangian dynamics and proposed an RBF-NN adaptive controller with smooth non-affine input-constraint approximation, reducing tracking error by <strong>30%</strong> vs. PID on Quanser hardware.</span><span class="zh">基于拉格朗日动力学建模与 RBF 神经网络自适应控制，结合光滑非仿射函数逼近输入约束，在 Quanser 实验平台上较 PID 减少 <strong>30%</strong> 误差。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Certificate Carousel -->
+    <section id="certificates">
+      <h2 class="sec-title">
+        <span><span class="en">Honors & Award Certificates</span><span class="zh">荣誉与获奖证书</span></span>
+      </h2>
+
+      <div class="filter-bar" id="certFilters">
+        <button class="filter-btn active" aria-pressed="true" data-level="all"><span class="en">All (21)</span><span class="zh">全部 (21)</span></button>
+        <button class="filter-btn" data-level="National"><span class="en">National (7)</span><span class="zh">国家级 (7)</span></button>
+        <button class="filter-btn" data-level="Provincial"><span class="en">Provincial (6)</span><span class="zh">省级 (6)</span></button>
+        <button class="filter-btn" data-level="University"><span class="en">University (8)</span><span class="zh">校级 (8)</span></button>
+      </div>
+
+      <div class="carousel-wrap" id="carouselWrap">
+        <div class="carousel-stage" id="carouselStage">
+          <button class="carousel-btn prev" id="prevCert" type="button" aria-label="Previous certificate">‹</button>
+          <img id="carouselImg" loading="lazy" tabindex="0" role="button" src="assets/certs/cert_02_web.jpg" alt="Award Certificate" />
+          <button class="carousel-btn next" id="nextCert" type="button" aria-label="Next certificate">›</button>
+        </div>
+        <div class="carousel-caption">
+          <div class="carousel-title" id="carouselTitle"></div>
+          <div class="carousel-counter" id="carouselCounter"></div>
+        </div>
+        <div class="carousel-thumbs" id="carouselThumbs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" alt="" />
+  </dialog>
+
+  <footer>
+    <p>© 2026 Mingju Wang (王明钜) · <span class="zh">湖南大学集成电路学院</span><span class="en">School of Integrated Circuits, Hunan University</span> · <a href="https://mikajayli.github.io/Personal-Website/">https://mikajayli.github.io/Personal-Website/</a></p>
+  </footer>
+
+  <script>
+    // Certificate data (21 unique certificates)
+    const CERTS = [
+      { file: "assets/certs/cert_02_web.jpg", level: "National", zh: "【国家级】第十九届挑战杯全国大学生课外学术科技竞赛全国特等奖", en: "[National] 19th Challenge Cup AI Track — National Grand Prize" },
+      { file: "assets/certs/cert_05.jpg", level: "National", zh: "【国家级】第二十六届中国机器人及人工智能大赛全国一等奖", en: "[National] 26th China Robotics & AI Competition — National First Prize" },
+      { file: "assets/certs/cert_04.jpg", level: "National", zh: "【国家级】中国创新方法大赛 TRIZ 杯全国二等奖", en: "[National] China Innovation Methods Contest (TRIZ Cup) — National Second Prize" },
+      { file: "assets/certs/cert_08.jpg", level: "National", zh: "【国家级】第十七届全国大学生节能减排大赛全国三等奖", en: "[National] 17th Energy Conservation & Emission Reduction Contest — National Third Prize" },
+      { file: "assets/certs/cert_06.jpg", level: "National", zh: "【国家级】2024年中美青年创客大赛全国三等奖", en: "[National] 2024 China-US Young Maker Competition — National Third Prize" },
+      { file: "assets/certs/cert_07.jpg", level: "National", zh: "【国家级】中国国际大学生创新大赛（互联网+）国铜", en: "[National] China International College Students' Innovation Competition — National Bronze" },
+      { file: "assets/certs/cert_01.jpg", level: "National", zh: "【国家级】2025年“金种子杯”大学生创业大赛国铜", en: "[National] 2025 Jinzhongzi Cup Entrepreneurship Contest — National Bronze" },
+
+      { file: "assets/certs/cert_10.jpg", level: "Provincial", zh: "【省级】2024年中美青年创客大赛深圳分区特等奖", en: "[Provincial] 2024 China-US Young Maker Competition (Shenzhen) — Grand Prize" },
+      { file: "assets/certs/cert_11.jpg", level: "Provincial", zh: "【省级】2024年中国国际大学生创新大赛广东省银奖", en: "[Provincial] 2024 China Int'l College Innovation Competition — Provincial Silver" },
+      { file: "assets/certs/cert_09.jpg", level: "Provincial", zh: "【省级】2023年全国大学生数学建模竞赛广东省二等奖", en: "[Provincial] 2023 CUMCM Mathematical Modeling — Provincial Second Prize" },
+      { file: "assets/certs/cert_12.jpg", level: "Provincial", zh: "【省级】第十二届全国大学生光电设计竞赛省级二等奖", en: "[Provincial] 12th Optoelectronic Design Competition — Provincial Second Prize" },
+      { file: "assets/certs/cert_13.png", level: "Provincial", zh: "【省级】2023年中国大学生工程实践与创新能力大赛省级三等奖", en: "[Provincial] 2023 Engineering Practice & Innovation Contest — Provincial Third Prize" },
+      { file: "assets/certs/cert_14.jpg", level: "Provincial", zh: "【省级】第十一届中国创青春大赛优秀奖", en: "[Provincial] 11th Chuangqingchun Innovation Contest — Excellence Award" },
+
+      { file: "assets/certs/cert_22.jpg", level: "University", zh: "【校级】第十九届挑战杯校级一等奖（科技与发明类）", en: "[University] 19th Challenge Cup (Tech & Invention) — First Prize" },
+      { file: "assets/certs/cert_21.jpg", level: "University", zh: "【校级】第十九届挑战杯校级一等奖（人文社科类）", en: "[University] 19th Challenge Cup (Humanities) — First Prize" },
+      { file: "assets/certs/cert_15.jpg", level: "University", zh: "【校级】第十二届全国大学生光电设计竞赛校级一等奖", en: "[University] 12th Optoelectronic Design Competition — First Prize" },
+      { file: "assets/certs/cert_18.jpg", level: "University", zh: "【校级】广州大学数学建模校赛一等奖", en: "[University] GZHU Mathematical Modeling Contest — First Prize" },
+      { file: "assets/certs/cert_16.jpg", level: "University", zh: "【校级】第十九届学术科技节小工训一等奖", en: "[University] 19th Science & Tech Festival Engineering Training — First Prize" },
+      { file: "assets/certs/cert_19.jpg", level: "University", zh: "【校级】第二届全国大学生职业生涯规划大赛校级二等奖", en: "[University] 2nd Career Planning Competition — Second Prize" },
+      { file: "assets/certs/cert_17.jpg", level: "University", zh: "【校级】市场调研大赛校级二等奖", en: "[University] Market Research Competition — Second Prize" },
+      { file: "assets/certs/cert_20.jpg", level: "University", zh: "【校级】第十九届学术科技节纸飞机直线距离比赛校级二等奖", en: "[University] 19th Science & Tech Festival — Second Prize" }
+    ];
+
+    const topBar = document.querySelector('.top');
+    const menu = document.getElementById('menuToggle');
+    const langBtn = document.getElementById('langToggle');
+    const links = [...document.querySelectorAll('#mainNav a')];
+    function setMenu(open) {
+      topBar.classList.toggle('expanded', open);
+      menu.setAttribute('aria-expanded', String(open));
+    }
+    menu.addEventListener('click', () => setMenu(!topBar.classList.contains('expanded')));
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && topBar.classList.contains('expanded')) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    function trackSection() {
+      const y = topBar.offsetHeight + 38;
+      const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= y).pop();
+      links.forEach(a => {
+        if (active === a) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', trackSection, {passive:true});
+    window.addEventListener('resize', trackSection);
+
+    // Each research project has one player. Switching clips restores the poster.
+    const players = [...document.querySelectorAll('video')];
+    players.forEach(video => video.addEventListener('play', () => {
+      players.forEach(other => { if (other !== video && !other.paused) other.pause(); });
+    }));
+    const galleries = [...document.querySelectorAll('.gallery')];
+    function updateLabel(gallery) {
+      const clip = gallery.querySelector('[aria-pressed="true"]');
+      const play = gallery.querySelector('.play');
+      const caption = clip.dataset[currentLang];
+      play.querySelector('.zh').textContent = clip.dataset.zh;
+      play.querySelector('.en').textContent = clip.dataset.en;
+      play.querySelector('.duration').textContent = clip.dataset.time;
+      play.setAttribute('aria-label', (currentLang === 'zh' ? '播放 · ' : 'Play · ') + caption);
+      gallery.querySelector('video').setAttribute('aria-label', caption);
+    }
+    galleries.forEach(gallery => {
+      const video = gallery.querySelector('video');
+      const play = gallery.querySelector('.play');
+      const options = gallery.querySelectorAll('.choices button');
+      function showPoster() {
+        video.controls = false;
+        play.hidden = false;
+      }
+      function showVideo() {
+        play.hidden = true;
+        video.controls = true;
+      }
+      showPoster();
+      play.addEventListener('click', () => {
+        showVideo();
+        video.play().catch(error => {
+          if (error.name !== 'AbortError') showVideo();
+        });
+        video.focus({preventScroll: true});
+      });
+      video.addEventListener('play', showVideo);
+      video.addEventListener('ended', () => { video.load(); showPoster(); });
+      options.forEach(option => option.addEventListener('click', () => {
+        if (option.getAttribute('aria-pressed') === 'true') return;
+        options.forEach(btn => btn.setAttribute('aria-pressed', String(btn === option)));
+        video.pause();
+        const base = 'assets/videos/' + option.dataset.clip;
+        video.poster = base + '.jpg';
+        video.src = base + '.mp4';
+        video.load();
+        showPoster();
+        updateLabel(gallery);
+      }));
+    });
+
+    // Keep the large certificate originals on disk and fetch previews near the gallery.
+    let currentLang = 'zh';
+    try { if (localStorage.getItem('homepage-lang') === 'en') currentLang = 'en'; } catch {}
+    const activeFilters = [...document.querySelectorAll('.filter-btn')];
+    const imgEl = document.getElementById('carouselImg');
+    const titleEl = document.getElementById('carouselTitle');
+    const counterEl = document.getElementById('carouselCounter');
+    const thumbsEl = document.getElementById('carouselThumbs');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const wrap = document.getElementById('carouselWrap');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let activeList = CERTS;
+    let index = 0;
+    let timer;
+    let inView = false;
+    function resetAuto() {
+      clearInterval(timer);
+      if (inView && !lightbox.open && !wrap.matches(':hover, :focus-within') && !document.hidden && !reducedMotion.matches) {
+        timer = setInterval(() => move(1), 5500);
+      }
+    }
+    function renderThumbs() {
+      thumbsEl.replaceChildren();
+      activeList.forEach((item, i) => {
+        const thumb = document.createElement('button');
+        thumb.className = 'thumb';
+        thumb.type = 'button';
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.src = item.file;
+        image.alt = item[currentLang];
+        thumb.appendChild(image);
+        thumb.addEventListener('click', () => { index = i; renderSlide(); resetAuto(); });
+        thumbsEl.appendChild(thumb);
+      });
+    }
+    function renderSlide() {
+      const item = activeList[index];
+      imgEl.src = item.file;
+      imgEl.alt = titleEl.textContent = item[currentLang];
+      counterEl.textContent = (index + 1) + ' / ' + activeList.length;
+      [...thumbsEl.children].forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+        btn.setAttribute('aria-pressed', String(i === index));
+      });
+      const active = thumbsEl.children[index];
+      thumbsEl.scrollTo({left: active.offsetLeft - (thumbsEl.clientWidth - active.clientWidth) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
+    }
+    function move(delta) {
+      index = (index + delta + activeList.length) % activeList.length;
+      renderSlide();
+    }
+    activeFilters.forEach(btn => btn.addEventListener('click', () => {
+      activeFilters.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      const level = btn.dataset.level;
+      activeList = level === 'all' ? CERTS : CERTS.filter(item => item.level === level);
+      index = 0;
+      renderThumbs();
+      renderSlide();
+      resetAuto();
+    }));
+    document.getElementById('prevCert').addEventListener('click', () => move(-1));
+    document.getElementById('nextCert').addEventListener('click', () => move(1));
+    ['mouseenter','mouseleave','focusin','focusout'].forEach(event => wrap.addEventListener(event, () => requestAnimationFrame(resetAuto)));
+    document.addEventListener('visibilitychange', resetAuto);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      resetAuto();
+    }).observe(wrap);
+    function zoom() {
+      lightboxImg.src = imgEl.src;
+      lightboxImg.alt = imgEl.alt;
+      lightbox.showModal();
+      resetAuto();
+    }
+    imgEl.addEventListener('click', zoom);
+    imgEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); }
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('close', resetAuto);
+    function applyLanguage() {
+      const zh = currentLang === 'zh';
+      document.body.className = 'lang-' + currentLang;
+      document.documentElement.lang = zh ? 'zh-CN' : 'en';
+      document.title = zh ? '王明钜 · 湖南大学 | 个人学术主页' : 'Mingju Wang (王明钜) | Hunan University';
+      for (const [id,cn,en] of [
+        ['menuToggle','导航菜单','Navigation menu'], ['mainNav','主导航','Main navigation'],
+        ['prevCert','上一张证书','Previous certificate'], ['nextCert','下一张证书','Next certificate'],
+        ['lightboxClose','关闭','Close'], ['lightbox','查看证书','Certificate viewer']
+      ]) document.getElementById(id).setAttribute('aria-label', zh ? cn : en);
+      imgEl.title = zh ? '点击放大' : 'Click to enlarge';
+      galleries.forEach(updateLabel);
+      renderThumbs();
+      renderSlide();
+      trackSection();
+    }
+    langBtn.addEventListener('click', () => {
+      const section = [...document.querySelectorAll('main section')].filter(s => s.getBoundingClientRect().top <= topBar.offsetHeight + 38).pop();
+      const top = section?.getBoundingClientRect().top;
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      try { localStorage.setItem('homepage-lang', currentLang); } catch {}
+      applyLanguage();
+      if (section) window.scrollBy({top: section.getBoundingClientRect().top - top, behavior:'instant'});
+    });
+    applyLanguage();
+  </script>
+</body>
+</html>
